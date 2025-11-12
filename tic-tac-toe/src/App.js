@@ -70,7 +70,7 @@ export default function Game() {
     }
 
     return (
-      <li>
+      <li key={move}>
         <button onClick={() => jumpTo(move)}>{description}</button>
       </li> // 각각의 history에 대해 리스트에 들어갈 항목을 만들고, 그 안에 클릭시 move 인덱스를 파라미터로 받아 jumpTo 함수를 실행하는 버튼을 만든다
     );
