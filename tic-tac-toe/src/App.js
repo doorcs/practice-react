@@ -11,10 +11,7 @@ function Square({value, onSquareClick}) {
   );
 }
 
-export default function Board() {
-  const [isXNext, setIsXNext] = useState(true);
-  const [squares, setSquares] = useState(Array(9).fill(null));
-
+function Board({ isXNext, squares, onPlay }) {
   function handleClick(i) {
     if (squares[i] || calculateWinner(squares)) {
       return;
@@ -23,8 +20,7 @@ export default function Board() {
     const nextSquares = squares.slice();
     nextSquares[i] = (isXNext ? "X" : "O");
 
-    setSquares(nextSquares);
-    setIsXNext(!isXNext);
+    onPlay(nextSquares);
   }
 
   const status = getStatus(squares, isXNext);
@@ -48,6 +44,25 @@ export default function Board() {
         <Square value={squares[8]} onSquareClick={() => handleClick(8)}/>
       </div>
     </>
+  );
+}
+
+export default function Game() {
+  const [isXNext, setIsXNext] = useState(true);
+  const [history, setHistory] = useState([Array(9).fill(null)]); // null이 9개 들어있는 배열의 배열 (2차원 배열)
+  const currentSquares = history[history.length - 1]; // history 배열의 마지막 값 사용
+
+  function handlePlay(nextSquares) {
+    setHistory([...history, nextSquares]);
+    setIsXNext(!isXNext);
+  }
+
+  return (
+    <div className="game">
+      <div className="game-board">
+        <Board isXNext={isXNext} squares={currentSquares} onPlay={handlePlay} />
+      </div>
+    </div>
   );
 }
 
