@@ -1,11 +1,8 @@
 import { useState } from "react";
 
-function Square({value, onSquareClick}) {
+function Square({ value, onSquareClick }) {
   return (
-    <button
-      className="square"
-      onClick={onSquareClick}
-    >
+    <button className="square" onClick={onSquareClick}>
       {value}
     </button>
   );
@@ -18,7 +15,7 @@ function Board({ isXNext, squares, onPlay }) {
     }
 
     const nextSquares = squares.slice();
-    nextSquares[i] = (isXNext ? "X" : "O");
+    nextSquares[i] = isXNext ? "X" : "O";
 
     onPlay(nextSquares);
   }
@@ -29,19 +26,19 @@ function Board({ isXNext, squares, onPlay }) {
     <>
       <div className="status">{status}</div>
       <div className="board-row">
-        <Square value={squares[0]} onSquareClick={() => handleClick(0)}/>
-        <Square value={squares[1]} onSquareClick={() => handleClick(1)}/>
-        <Square value={squares[2]} onSquareClick={() => handleClick(2)}/>
+        <Square value={squares[0]} onSquareClick={() => handleClick(0)} />
+        <Square value={squares[1]} onSquareClick={() => handleClick(1)} />
+        <Square value={squares[2]} onSquareClick={() => handleClick(2)} />
       </div>
       <div className="board-row">
-        <Square value={squares[3]} onSquareClick={() => handleClick(3)}/>
-        <Square value={squares[4]} onSquareClick={() => handleClick(4)}/>
-        <Square value={squares[5]} onSquareClick={() => handleClick(5)}/>
+        <Square value={squares[3]} onSquareClick={() => handleClick(3)} />
+        <Square value={squares[4]} onSquareClick={() => handleClick(4)} />
+        <Square value={squares[5]} onSquareClick={() => handleClick(5)} />
       </div>
       <div className="board-row">
-        <Square value={squares[6]} onSquareClick={() => handleClick(6)}/>
-        <Square value={squares[7]} onSquareClick={() => handleClick(7)}/>
-        <Square value={squares[8]} onSquareClick={() => handleClick(8)}/>
+        <Square value={squares[6]} onSquareClick={() => handleClick(6)} />
+        <Square value={squares[7]} onSquareClick={() => handleClick(7)} />
+        <Square value={squares[8]} onSquareClick={() => handleClick(8)} />
       </div>
     </>
   );
@@ -63,7 +60,7 @@ export default function Game() {
     setCurrentMove(nextMove);
   }
 
-  const moves = history.map((squares, move) => { // moves 변수에 리액트 element를 저장하기 위한 arrow function
+  const moves = history.map((squares, move) => {
     let description;
     if (move > 0) {
       description = "Go to move #" + move;
@@ -76,7 +73,7 @@ export default function Game() {
         <button onClick={() => jumpTo(move)}>{description}</button>
       </li> // 각각의 history에 대해 리스트에 들어갈 항목을 만들고, 그 안에 클릭시 move 인덱스를 파라미터로 받아 jumpTo 함수를 실행하는 버튼을 만든다
     );
-  });
+  }); // moves 변수에 리액트 element를 저장하기 위한 arrow function
 
   return (
     <div className="game">
@@ -99,7 +96,7 @@ function calculateWinner(squares) {
     [1, 4, 7],
     [2, 5, 8],
     [0, 4, 8], // 대각선
-    [2, 4, 6]
+    [2, 4, 6],
   ];
 
   for (let i = 0; i < lines.length; i++) {
@@ -118,8 +115,8 @@ function getStatus(squares, isXNext) {
     return "Winner: " + winner;
   }
 
-  if (squares.every((square) => square !== null)) { // 우승자가 없고 모든 칸이 채워졌다면 무승부!
-    return "Tie";
+  if (squares.every((square) => square !== null)) {
+    return "Tie"; // 우승자가 없고 모든 칸이 채워졌다면 무승부!
   }
 
   return "Next Player: " + (isXNext ? "X" : "O");
