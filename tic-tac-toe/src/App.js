@@ -57,10 +57,32 @@ export default function Game() {
     setIsXNext(!isXNext);
   }
 
+  function jumpTo(nextMove) {
+    // TODO
+  }
+
+  const moves = history.map((squares, move) => { // moves 변수에 리액트 element를 저장하기 위한 arrow function
+    let description;
+    if (move > 0) {
+      description = 'Go to move #' + move;
+    } else {
+      description = 'Go to game start';
+    }
+
+    return (
+      <li>
+        <button onClick={() => jumpTo(move)}>{description}</button>
+      </li> // 각각의 history에 대해 리스트에 들어갈 항목을 만들고, 그 안에 클릭시 move 인덱스를 파라미터로 받아 jumpTo 함수를 실행하는 버튼을 만든다
+    );
+  });
+
   return (
     <div className="game">
       <div className="game-board">
         <Board isXNext={isXNext} squares={currentSquares} onPlay={handlePlay} />
+      </div>
+      <div className="game-info">
+        <ol>{moves}</ol>
       </div>
     </div>
   );
