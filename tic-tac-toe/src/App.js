@@ -48,25 +48,27 @@ function Board({ isXNext, squares, onPlay }) {
 }
 
 export default function Game() {
-  const [isXNext, setIsXNext] = useState(true);
   const [history, setHistory] = useState([Array(9).fill(null)]); // null이 9개 들어있는 배열의 배열 (2차원 배열)
-  const currentSquares = history[history.length - 1]; // history 배열의 마지막 값 사용
+  const [currentMove, setCurrentMove] = useState(0);
+  const isXNext = currentMove % 2 === 0;
+  const currentSquares = history[currentMove];
 
   function handlePlay(nextSquares) {
-    setHistory([...history, nextSquares]);
-    setIsXNext(!isXNext);
+    const nextHistory = [...history.slice(0, currentMove + 1), nextSquares];
+    setHistory(nextHistory);
+    setCurrentMove(nextHistory.length - 1);
   }
 
   function jumpTo(nextMove) {
-    // TODO
+    setCurrentMove(nextMove);
   }
 
   const moves = history.map((squares, move) => { // moves 변수에 리액트 element를 저장하기 위한 arrow function
     let description;
     if (move > 0) {
-      description = 'Go to move #' + move;
+      description = "Go to move #" + move;
     } else {
-      description = 'Go to game start';
+      description = "Go to game start";
     }
 
     return (
@@ -113,7 +115,7 @@ function calculateWinner(squares) {
 function getStatus(squares, isXNext) {
   const winner = calculateWinner(squares);
   if (winner) {
-    return  "Winner: " + winner;
+    return "Winner: " + winner;
   }
 
   if (squares.every((square) => square !== null)) { // 우승자가 없고 모든 칸이 채워졌다면 무승부!
