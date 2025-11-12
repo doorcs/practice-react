@@ -21,29 +21,17 @@ export default function Board() {
     }
 
     const nextSquares = squares.slice();
-
-    if (isXNext) {
-      nextSquares[i] = "X";
-    } else {
-      nextSquares[i] = "O";
-    }
+    nextSquares[i] = (isXNext ? "X" : "O");
 
     setSquares(nextSquares);
     setIsXNext(!isXNext);
   }
 
-  const winner = calculateWinner(squares);
-  let status;
-
-  if (winner) {
-    status = "Winner: " + winner;
-  } else {
-    status = "Next Player: " + (isXNext ? "X" : "O");
-  }
+  const status = getStatus(squares, isXNext);
 
   return (
     <>
-      <div>{status}</div>
+      <div className="status">{status}</div>
       <div className="board-row">
         <Square value={squares[0]} onSquareClick={() => handleClick(0)}/>
         <Square value={squares[1]} onSquareClick={() => handleClick(1)}/>
@@ -83,4 +71,17 @@ function calculateWinner(squares) {
   }
 
   return null;
+}
+
+function getStatus(squares, isXNext) {
+  const winner = calculateWinner(squares);
+  if (winner) {
+    return  "Winner: " + winner;
+  }
+
+  if (squares.every((square) => square !== null)) { // 우승자가 없고 모든 칸이 채워졌다면 무승부!
+    return "Tie";
+  }
+
+  return "Next Player: " + (isXNext ? "X" : "O");
 }
