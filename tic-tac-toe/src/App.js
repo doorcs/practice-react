@@ -32,8 +32,18 @@ export default function Board() {
     setIsXNext(!isXNext);
   }
 
+  const winner = calculateWinner(squares);
+  let status;
+
+  if (winner) {
+    status = "Winner: " + winner;
+  } else {
+    status = "Next Player: " + (isXNext ? "X" : "O");
+  }
+
   return (
     <>
+      <div>{status}</div>
       <div className="board-row">
         <Square value={squares[0]} onSquareClick={() => handleClick(0)}/>
         <Square value={squares[1]} onSquareClick={() => handleClick(1)}/>
